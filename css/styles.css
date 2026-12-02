@@ -127,6 +127,15 @@ section { padding: 60px 0; }
 
 .btn--small { padding: 0.45rem 1.1rem; font-size: 0.9rem; }
 
+.nav__inner .nav__cta {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #a77bff;
+  border-radius: 999px;
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+}
+
 /* ==========================================================
    5. Shared headings and labels
    ========================================================== */
@@ -164,14 +173,14 @@ body.home-page::-webkit-scrollbar { display: none; }
 /* ==========================================================
    6. Hero (home page)
    ========================================================== */
-.hero { padding: 40px 0 80px; overflow-x: hidden; }
+.hero { padding: 40px 0 80px; overflow: clip; }
 
 .hero__grid {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
   gap: 40px;
-  margin-top: -200px;
+  margin-top: 0;
 }
 
 .hero__greeting { font-size: 1.8rem; color: var(--text-muted); font-weight: 400; }
@@ -184,18 +193,50 @@ body.home-page::-webkit-scrollbar { display: none; }
 
 .hero__buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
 
+.hero__buttons .btn {
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+}
+
+.hero__buttons .btn--solid {
+  background: linear-gradient(90deg, #b08bff, #8a5cff);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0 6px 20px rgba(138, 92, 255, 0.35);
+}
+
+.hero__buttons .btn:not(.btn--solid) {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #a77bff;
+}
+
 .typing-cursor { color: var(--purple); animation: blink 1s steps(1) infinite; }
 
 @keyframes blink { 50% { opacity: 0; } }
 
 /* Hero visual: enlarged Spline 3D scene */
-.hero__visual { position: relative; display: grid; place-items: center; min-height: 900px; }
+.hero__visual { position: relative; display: grid; place-items: center; }
+
+/* Covers the "Built with Spline" badge in the bottom-right corner of the 3D scene */
+.hero__visual::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 260px;
+  height: 70px;
+  background: var(--bg);
+  pointer-events: none;
+  z-index: 2;
+}
 
 .hero__spline {
   width: 100%;
-  height: 900px;
+  height: 60vh;
   display: block;
   margin: 0 auto;
+  transform: scale(1.75);
 }
 
 @keyframes float {
@@ -656,6 +697,22 @@ img[src*="github-original"] { filter: invert(1); }
 /* ==========================================================
    15. Respect users who prefer less motion
    ========================================================== */
+/* Home page responsive: allow scrolling and stack the hero on smaller screens */
+@media (max-width: 900px) {
+  body.home-page { height: auto; min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+  body.home-page .footer { position: static; }
+  .hero { padding: 110px 0 40px; }
+  .hero__grid { margin-top: 0; text-align: center; }
+  .hero__text, .hero__buttons { margin-left: auto; margin-right: auto; }
+  .hero__buttons { justify-content: center; }
+  .hero__spline { transform: none; height: 50vh; min-height: 320px; }
+}
+
+@media (max-width: 720px) {
+  .hero__spline { height: 320px; }
+  .hero__buttons .btn { padding: 0.8rem 1.5rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

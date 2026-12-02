@@ -9,7 +9,27 @@ document.addEventListener("DOMContentLoaded", () => {
   setupContactForm();
   setupYear();
   setupCvDownload();
+  hideSplineBadge();
 });
+
+// The "Built with Spline" badge lives inside the viewer's shadow DOM, so search there and hide it.
+function hideSplineBadge() {
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries++;
+    document.querySelectorAll("spline-viewer").forEach((viewer) => {
+      const root = viewer.shadowRoot;
+      if (!root) return;
+      root.querySelectorAll("a, div, span").forEach((el) => {
+        const text = el.textContent.trim();
+        const isBadge = text.startsWith("Built with Spline") && text.length < 40;
+        const hasBadgeChild = [...el.children].some((c) => c.textContent.includes("Built with Spline"));
+        if (isBadge && !hasBadgeChild) el.style.display = "none";
+      });
+    });
+    if (tries > 40) clearInterval(timer);
+  }, 500);
+}
 
 // Forces the CV to save to disk instead of opening in a new tab
 function setupCvDownload() {
