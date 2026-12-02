@@ -56,13 +56,15 @@
         </div>
 
         <div class="card reveal">
-          <form id="contact-form" class="form" novalidate>
+          <form id="contact-form" class="form" novalidate action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="a569bcbe-a503-4c0f-9af7-767dfff94bf9" />
+            <input type="hidden" name="subject" value="New message from your portfolio" />
             <div>
               <input type="text" name="name" placeholder="Name" />
               <span class="form__error" data-error-for="name"></span>
             </div>
             <div>
-              <input type="email" name="email" placeholder="Email" />
+              <input type="email" name="email" placeholder=" Enter Your Email" />
               <span class="form__error" data-error-for="email"></span>
             </div>
             <div>

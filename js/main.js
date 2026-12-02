@@ -143,7 +143,7 @@ function setupContactForm() {
 
   const success = document.querySelector("#form-success");
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     let valid = true;
 
@@ -163,8 +163,32 @@ function setupContactForm() {
       if (message) valid = false;
     });
 
-    success.classList.toggle("show", valid);
-    if (valid) form.reset();
+    success.classList.remove("show");
+    if (!valid) return;
+
+    const button = form.querySelector("button[type=submit]");
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = "Sending…";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message);
+      success.textContent = "Thanks! Your message has been sent.";
+      success.classList.add("show");
+      form.reset();
+    } catch (error) {
+      success.textContent = "Sorry, your message could not be sent. Please try again.";
+      success.classList.add("show");
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
   });
 }
 
